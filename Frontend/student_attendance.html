@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Details - SmartAttend</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadAttendance()">
+  <button class="back-btn" onclick="window.history.back()">&#8592; Back</button>
+
+  <div class="page-header">
+    <h2>Attendance Details</h2>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="attendanceTable"></tbody>
+  </table>
+
+  <h3 id="percentage" class="mt-md"></h3>
+
+  <script src="student_attendance.js"></script>
+</body>
+</html>

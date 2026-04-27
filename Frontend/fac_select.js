@@ -41,3 +41,18 @@ function loadAssignedCourses() {
         document.getElementById("facultyCourses").innerHTML = output;
     });
 }
+function proceedCourse(){
+
+    const selected = document.querySelector('input[name="facultyCourse"]:checked');
+
+    if(!selected){
+        alert("Select a course");
+        return;
+    }
+
+    const course_id = selected.value;
+
+    localStorage.setItem("course_id", course_id);
+
+    window.location.href = "take_attendance.html";
+}

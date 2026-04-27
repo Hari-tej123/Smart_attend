@@ -1,0 +1,26 @@
+{
+  "web_registered": [
+    {
+      "username": 1,
+      "password": "suresh@123",
+      "email": "suresh@faculty.nitandhra.ac.in"
+    }
+  ],
+  "student_check": null,
+  "faculty_check": [
+    {
+      "fac_id": 1,
+      "faculty_name": "Dr. Suresh Kumar",
+      "designation": "Professor",
+      "email_id": "suresh@faculty.nitandhra.ac.in",
+      "course_id": 201
+    },
+    {
+      "fac_id": 1,
+      "faculty_name": "Dr. Suresh Kumar",
+      "designation": "Professor",
+      "email_id": "suresh@faculty.nitandhra.ac.in",
+      "course_id": 203
+    }
+  ]
+}

@@ -4,15 +4,26 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "attendance": "node attendance_server.js",
+    "login": "node login_server.js",
+    "faculty": "node fac_sel_server.js",
+    "register": "node regserver.js",
+    "course": "node sel_cour_server.js",
+    "frontend": "live-server ../Frontend",
+    "start": "concurrently \"npm run attendance\" \"npm run login\" \"npm run faculty\" \"npm run register\" \"npm run course\" \"npm run frontend\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "express": "^5.2.1",
-    "mysql2": "^3.16.3"
+    "mysql2": "^3.16.3",
+    "nodemailer": "^8.0.4"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }

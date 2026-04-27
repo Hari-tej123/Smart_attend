@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - SmartAttend</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadAttendance()">
+  <button class="back-btn" onclick="window.history.back()">&#8592; Back</button>
+
+  <div class="page-header">
+    <h2>My Attendance Dashboard</h2>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Course</th>
+        <th>Present</th>
+        <th>Total</th>
+        <th>Percentage</th>
+      </tr>
+    </thead>
+    <tbody id="attendanceData"></tbody>
+  </table>
+
+  <script src="student_dashboard.js"></script>
+</body>
+</html>

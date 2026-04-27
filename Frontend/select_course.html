@@ -1,23 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Select_courses</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Course - SmartAttend</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <select id="sem">
-        <option value="1">sem-1</option>
-        <option value="2">sem-2</option>
-        <option value="3">sem-3</option>
-        <option value="4">sem-4</option>
-        <option value="5">sem-5</option>
-        <option value="6">sem-6</option>
-        <option value="7">sem-7</option>
-        <option value="8">sem-8</option>
-    </select>
-    <button onclick="continue_next()">continue</button>
-    <div id="courses"></div>
-    <script src="select_course.js"></script>
+  <button class="back-btn" onclick="window.history.back()">&#8592; Back</button>
+  <div class="page-header">
+    <h2>Course Selection</h2>
+  </div>
+
+  <select id="sem">
+    <option value="" disabled selected>Select Semester</option>
+    <option value="1">Semester 1</option>
+    <option value="2">Semester 2</option>
+    <option value="3">Semester 3</option>
+    <option value="4">Semester 4</option>
+    <option value="5">Semester 5</option>
+    <option value="6">Semester 6</option>
+    <option value="7">Semester 7</option>
+    <option value="8">Semester 8</option>
+  </select>
+
+  <button onclick="continue_next()">View Courses</button>
+
+  <div id="courses"></div>
+
+  <!-- Note: We keep the View Attendance button at the bottom as it was -->
+  <button class="secondary mt-md" onclick="selectCourse()">View Dashboard</button>
+
+  <script src="select_course.js"></script>
 </body>
 </html>

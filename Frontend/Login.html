@@ -1,180 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - College Portal</title>
-    <link rel="stylesheet" href="login_style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - SmartAttend</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="signin">
+  <button class="back-btn" onclick="window.history.back()">&#8592; Back</button>
+  <div id="signin">
+    <span class="logo">SmartAttend</span>
+    <h3>Welcome Back</h3>
+    <p class="subtitle">Sign in to your account</p>
 
-    <h3>WELCOME NIT ANP</h3>
+    <input type="number" id="username" placeholder="Enter username">
+    <input type="password" id="password" placeholder="Enter password">
 
-<input type="number" id="username" placeholder="enter username">
-<br>
-<input type="password" id="password" placeholder="enter password">
-<br>
+    <button onclick="login()">Sign In</button>
 
-<button onclick="login()">Login</button>
-<script src="login.js"></script>
-</div>
-
-
+    <div class="link-row">
+      New user? <a href="Register.html">Register here</a>
+    </div>
+  </div>
+  <script src="login.js"></script>
 </body>
 </html>
-
-<!--<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - College Portal</title>
-    <style>
-          * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .login-container {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            width: 100%;
-            max-width: 400px;
-        }
-        h2 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 30px;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: 500;
-        }
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-        input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        button:hover {
-            background: #5568d3;
-        }
-        .register-link {
-            text-align: center;
-            margin-top: 20px;
-            color: #666;
-        }
-        .register-link a {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .register-link a:hover {
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
-    <div class="login-container">
-        <h2>College Portal Login</h2>
-        <form id="loginForm">
-            <div class="form-group">
-                <label for="username">Username (Roll No / Faculty ID)</label>
-                <input type="number" id="username" required>
-            </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" required>
-            </div>
-            <button type="submit">Login</button>
-        </form>
-        <div class="register-link">
-            Don't have an account? <a href="registration.html">Register here</a>
-        </div>
-    </div>
-
-    <script>
-        document.getElementById("loginForm").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            await login();
-        });
-
-        async function login() {
-            const username = parseInt(document.getElementById("username").value);
-            const password = document.getElementById("password").value;
-
-            if (!username || !password) {
-                alert("Enter username and password");
-                return;
-            }
-            
-            try {
-                const response = await fetch("http://localhost:5000/login", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ username, password })
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    const email = data.email;  // BUG FIX: Now email is returned from backend
-
-                    localStorage.setItem("rollno", data.rollno);
-                    localStorage.setItem("email", email);
-
-                    // BUG FIX: Proper email-based routing
-                    if (email.endsWith("@student.nitandhra.ac.in")) {
-                        window.location.href = "select_course.html";
-                    } else if (email.endsWith("@faculty.nitandhra.ac.in")) {
-                        window.location.href = "faculty_selection.html";
-                    } else {
-                        alert("Unauthorized domain");
-                    }
-                } else {
-                    alert("Invalid credentials");
-                }
-            } catch (error) {
-                console.error("Login error:", error);
-                alert("Server error. Please try again.");
-            }
-        }
-    </script>
-</body>
-</html>-->
-
-

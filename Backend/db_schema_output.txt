@@ -1,0 +1,23 @@
+[
+  {
+    "Table": "attendance",
+    "Create Table": "CREATE TABLE `attendance` (\n  `attendance_id` int NOT NULL AUTO_INCREMENT,\n  `student_id` int DEFAULT NULL,\n  `course_id` int DEFAULT NULL,\n  `date` date DEFAULT NULL,\n  `status` varchar(10) DEFAULT NULL,\n  PRIMARY KEY (`attendance_id`),\n  UNIQUE KEY `unique_attendance` (`student_id`,`course_id`,`date`)\n) ENGINE=InnoDB AUTO_INCREMENT=83 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  }
+]
+
+[
+  {
+    "attendance_id": 67,
+    "student_id": 924001,
+    "course_id": 201,
+    "date": "2026-03-25T18:30:00.000Z",
+    "status": "Absent"
+  },
+  {
+    "attendance_id": 68,
+    "student_id": 924002,
+    "course_id": 201,
+    "date": "2026-03-25T18:30:00.000Z",
+    "status": "Present"
+  }
+]

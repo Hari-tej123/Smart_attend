@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Faculty Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Dashboard - SmartAttend</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body onload="loadAssignedCourses()">
-
+  <button class="back-btn" onclick="window.history.back()">&#8592; Back</button>
+  <div class="page-header">
     <h2>Faculty Dashboard</h2>
-    <div id="facultyCourses"></div>
+  </div>
 
-    <script src="fac_select.js"></script>
+  <div id="facultyCourses"></div>
 
+  <script src="fac_select.js"></script>
 </body>
 </html>
-
-

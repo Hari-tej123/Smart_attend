@@ -4,9 +4,7 @@ const cors = require("cors");
 
 const app = express();
 app.use(express.json());
-app.use(cors({
-    origin: "http://127.0.0.1:5500"
-}));
+app.use(cors());
 
 const db = mysql.createConnection({
     host: "localhost",
@@ -42,6 +40,7 @@ db.query(sql, [fac_id], (err, result) => {
         res.json(result);
     });
 });
+
 
 app.listen(4000, () => {
     console.log("Faculty server running on port 4000");

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Take Attendance - SmartAttend</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadStudents()">
+  <button class="back-btn" onclick="window.history.back()">&#8592; Back</button>
+
+  <div class="page-header">
+    <h2>Take Attendance</h2>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Absent</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+
+  <div class="att-controls mt-md">
+    <button onclick="saveAttendance()">Save Attendance</button>
+  </div>
+
+  <hr>
+
+  <section class="att-section">
+    <h3>Attendance Report</h3>
+    <div class="att-controls mt-sm">
+      <input type="date" id="tillDate" style="max-width:200px; margin-top:0; margin-bottom:0;">
+      <button class="secondary" onclick="getAttendancePercentage()" style="margin-top:0;">Generate Report</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Total Classes</th>
+          <th>Present</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+      <tbody id="reportTable"></tbody>
+    </table>
+  </section>
+
+  <script src="attendance.js"></script>
+</body>
+</html>
