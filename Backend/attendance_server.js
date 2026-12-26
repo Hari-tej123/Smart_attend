@@ -1,5 +1,6 @@
 const express = require("express");
 const mysql = require("mysql2");
+const config = require("./config");
 const cors = require("cors");
 const nodemailer = require("nodemailer");
 
@@ -9,10 +10,7 @@ app.use(cors());
 
 
 const db = mysql.createPool({
-    host: "localhost",
-    user: "root",
-    password: "Haritej@123",
-    database: "college",
+    ...config.db,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
@@ -30,10 +28,7 @@ db.getConnection((err, connection) => {
 
 const transporter = nodemailer.createTransport({
     service: "gmail",
-    auth: {
-        user: "gharitej27@gmail.com",
-        pass: "cvbughpxzxujsqbj"
-    }
+    auth: config.mail
 });
 
 app.post("/api/students", (req, res) => {
@@ -135,7 +130,7 @@ app.post("/api/attendance-percentage", (req, res) => {
                 student.email_id
             ) {
                 const mailOptions = {
-                    from: "gharitej27@gmail.com",
+                    from: config.mail.user,
                     to: student.email_id,
                     subject: "⚠️ Low Attendance Warning",
                     text: `Dear ${student.name},
